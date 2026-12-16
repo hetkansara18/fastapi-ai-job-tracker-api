@@ -26,7 +26,7 @@ def create_refresh_token(subject: str) -> str:
 
 def decode_token(token: str, expected_type: str) -> str | None:
     try:
-        payload = jwt.decode(token, settings.secret_key, algorithm=ALGORITHM)
+        payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
     except jwt.InvalidTokenError:
         return None
 
